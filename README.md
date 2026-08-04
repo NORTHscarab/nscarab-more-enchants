@@ -85,6 +85,7 @@
 - 生物会主动向**远离攻击者**的方向移动
 - 在逃跑期间，生物**无法重新将攻击者设为目标**（通过 Mixin 拦截 `setTarget` 方法）
 - 逃跑持续时间结束后，生物恢复正常行为
+- 逃跑速度默认为 **1.1**，可通过游戏内指令调整
 
 #### 玩家负面效果
 
@@ -158,6 +159,13 @@
 | `PlayerEntityTickMixin` | `Player.tick` | 检查玩家负面效果是否过期 |
 | `ServerTickMixin` | `MinecraftServer.tickChildren` | 定期清理过期效果数据 |
 
+### 压力附魔 - 核心类
+
+| 类 | 功能 |
+|----|------|
+| `PressureEffectTracker` | 效果追踪器：管理逃跑、负面效果、伤害历史、免疫状态及逃跑速度配置 |
+| `PressureCommand` | 指令处理器：注册 `/pressure fleespeed` 指令，支持运行时调整逃跑速度 |
+
 ### 赖着不死 - 关键技术点
 
 - **AttributeModifier**：通过 `ADD_MULTIPLIED_BASE` 操作给 `MAX_HEALTH` 属性添加 +200% 修饰符，确保客户端与服务端数据一致
@@ -188,6 +196,30 @@
 - **附魔书**：通过村民交易、钓鱼、探索战利品箱等方式获取附魔书
 - **铁砧**：使用附魔书通过铁砧将附魔应用到物品上
 
+---
+
+## 游戏内指令
+
+### `/pressure fleespeed`
+
+用于查看或调整被压力附魔攻击后生物的逃跑速度。
+
+| 指令                            | 说明 |
+|-------------------------------|------|
+| `/pressure fleespeed`         | 查看当前逃跑速度 |
+| `/pressure fleespeed <value>` | 设置逃跑速度，范围 0.1 ~ 10.0 |
+| `/pressure fleespeed default` | 重置逃跑速度为默认值（1.1） |
+
+- 默认逃跑速度：**1.1**
+- 速度值越大，生物逃跑越快
+- 设置后立即生效，影响所有后续触发逃跑的生物
+
+**示例：**
+```
+/pressure fleespeed          # 查看当前逃跑速度
+/pressure fleespeed 2.0      # 设置逃跑速度为2.0
+/pressure fleespeed default  # 重置为默认值1.1
+```
 
 ---
 

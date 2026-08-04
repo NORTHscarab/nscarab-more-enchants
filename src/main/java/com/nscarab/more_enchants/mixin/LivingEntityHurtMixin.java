@@ -18,12 +18,26 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * 生物受伤注入
+ * 在压力附魔武器攻击时注入额外伤害，并对不同目标类型施加特殊效果
+ */
 @Mixin(LivingEntity.class)
 public class LivingEntityHurtMixin {
 
+    /**
+     * 本次攻击的压力附魔额外伤害值
+     */
     @Unique
     private float pressureExtraDamage = 0.0F;
 
+    /**
+     * 在伤害计算前注入
+     * 检测攻击者是否持有压力附魔武器，根据目标类型施加不同效果：
+     * - 玩家：减速和减攻速
+     * - 普通生物：触发逃跑
+     * - Boss生物：仅额外伤害
+     */
     @Inject(method = "hurtServer", at = @At("HEAD"))
     private void onHurtServer(ServerLevel level, DamageSource damageSource, float damage, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity target = (LivingEntity) (Object) this;
@@ -53,6 +67,9 @@ public class LivingEntityHurtMixin {
         }
     }
 
+    /**
+     * 修改伤害值，将压力附魔的额外伤害加入最终伤害计算
+     */
     @ModifyVariable(method = "hurtServer", at = @At("HEAD"), argsOnly = true, index = 3)
     private float modifyDamage(float damage, ServerLevel level, DamageSource damageSource, float originalDamage) {
         if (this.pressureExtraDamage > 0.0F) {
@@ -63,6 +80,9 @@ public class LivingEntityHurtMixin {
         return damage;
     }
 
+    /**
+     * 在伤害计算结束后重置额外伤害标记
+     */
     @Inject(method = "hurtServer", at = @At("RETURN"))
     private void onHurtServerReturn(ServerLevel level, DamageSource damageSource, float damage, CallbackInfoReturnable<Boolean> cir) {
         this.pressureExtraDamage = 0.0F;
