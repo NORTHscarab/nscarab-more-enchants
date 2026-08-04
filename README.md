@@ -2,6 +2,8 @@
 
 一个为 Minecraft 1.21.11 添加多种全新附魔的 Fabric 模组合集。
 
+持续更新中（也许）
+
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.11-green)](https://www.minecraft.net/)
 [![Fabric](https://img.shields.io/badge/Mod%20Loader-Fabric-blue)](https://fabricmc.net/)
 [![Java](https://img.shields.io/badge/Java-21-orange)](https://adoptium.net/)
@@ -54,10 +56,10 @@
 **额外伤害**
 
 | 附魔等级 | 额外伤害 |
-|----------|:--------:|
-| 等级 I   | +1 ❤    |
-| 等级 II  | +2 ❤    |
-| 等级 III | +3 ❤    |
+|----------|:----:|
+| 等级 I   |  +1  |
+| 等级 II  |  +2  |
+| 等级 III | +3   |
 
 **免疫机制**
 
