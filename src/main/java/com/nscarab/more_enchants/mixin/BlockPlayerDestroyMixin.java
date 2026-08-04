@@ -17,9 +17,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+/**
+ * 方块破坏注入
+ * 拦截玩家挖掘煤矿石/深层煤矿石/煤炭块的行为，根据压力附魔等级概率掉落钻石
+ */
 @Mixin(Block.class)
 public class BlockPlayerDestroyMixin {
 
+    /**
+     * 在玩家破坏方块时注入
+     * 检查工具是否附有压力附魔，若是煤矿相关方块则概率替换掉落为钻石
+     */
     @Inject(method = "playerDestroy", at = @At("HEAD"), cancellable = true)
     private void onPlayerDestroy(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity, ItemStack tool, CallbackInfo ci) {
         if (level.isClientSide() || player.isCreative()) return;

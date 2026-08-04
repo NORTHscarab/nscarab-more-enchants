@@ -7,9 +7,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+/**
+ * 服务器Tick注入
+ * 定期清理过期的压力附魔效果数据
+ */
 @Mixin(MinecraftServer.class)
 public class ServerTickMixin {
 
+    /**
+     * 在每个服务器tick中清理过期数据
+     * 包括逃跑状态、玩家负面效果、伤害历史和免疫状态
+     */
     @Inject(method = "tickChildren", at = @At("HEAD"))
     private void onTickChildren(CallbackInfo ci) {
         PressureEffectTracker.cleanup();
