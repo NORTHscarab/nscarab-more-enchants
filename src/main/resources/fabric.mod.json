@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "nscarab-more-enchants",
+	"version": "${version}",
+	"name": "Nscarab More Enchants",
+	"description": "Adds new enchantments including Pressure and Refuse to Die",
+	"authors": [
+		"Nscarab"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/nscarab-more-enchants/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.nscarab.more_enchants.NscarabMoreEnchants"
+		],
+		"client": [
+			"com.nscarab.more_enchants.client.NscarabMoreEnchantsClient"
+		]
+	},
+	"mixins": [
+		"nscarab-more-enchants.mixins.json",
+		{
+			"config": "nscarab-more-enchants.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

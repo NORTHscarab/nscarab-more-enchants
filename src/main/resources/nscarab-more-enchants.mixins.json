@@ -1,0 +1,21 @@
+{
+	"required": true,
+	"package": "com.nscarab.more_enchants.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"BlockPlayerDestroyMixin",
+		"LivingEntityHurtMixin",
+		"LivingEntityMixin",
+		"MobEntitySetTargetMixin",
+		"MobEntityTickMixin",
+		"PlayerEntityTickMixin",
+		"PlayerMixin",
+		"ServerTickMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
