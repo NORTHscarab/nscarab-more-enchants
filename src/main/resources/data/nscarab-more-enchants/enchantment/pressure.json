@@ -1,0 +1,21 @@
+{
+  "anvil_cost": 2,
+  "description": {
+    "translate": "enchantment.nscarab-more-enchants.pressure"
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 5
+  },
+  "primary_items": "#nscarab-more-enchants:enchantable/pressure_tools",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#nscarab-more-enchants:enchantable/pressure_tools",
+  "weight": 5
+}
