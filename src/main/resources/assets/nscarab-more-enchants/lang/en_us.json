@@ -4,7 +4,10 @@
   "enchantment.nscarab-more-enchants.refuse_to_die": "Refuse to Die",
   "enchantment.nscarab-more-enchants.sleepy": "Sleepy",
   "enchantment.nscarab-more-enchants.sleepy.desc": "Armor falls asleep after a while without damage, losing all of its enchantment and armor effects until it is woken by two hits in quick succession",
+  "enchantment.nscarab-more-enchants.playing_possum": "Playing Possum",
+  "enchantment.nscarab-more-enchants.playing_possum.desc": "While wearing a helmet with this enchantment, the death screen offers a Reanimate option that revives you in place with 1 health and without dropping items; the enchantment is consumed",
   "message.nscarab-more-enchants.sleepy.sleep": "z...z...z...",
   "message.nscarab-more-enchants.sleepy.hit": "Huh...?",
-  "message.nscarab-more-enchants.sleepy.wake": "!"
+  "message.nscarab-more-enchants.sleepy.wake": "!",
+  "deathScreen.nscarab-more-enchants.playing_possum": "Reanimate"
 }

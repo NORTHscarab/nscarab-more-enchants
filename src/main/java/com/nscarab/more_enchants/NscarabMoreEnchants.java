@@ -1,8 +1,11 @@
 package com.nscarab.more_enchants;
 
 import com.nscarab.more_enchants.pressure.command.PressureCommand;
+import com.nscarab.more_enchants.playing_possum.PlayingPossumManager;
+import com.nscarab.more_enchants.playing_possum.network.PlayingPossumPayloads;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -41,6 +44,14 @@ public class NscarabMoreEnchants implements ModInitializer {
     );
 
     /**
+     * 诈尸附魔注册表键
+     */
+    public static final ResourceKey<Enchantment> PLAYING_POSSUM_ENCHANTMENT_KEY = ResourceKey.create(
+            net.minecraft.core.registries.Registries.ENCHANTMENT,
+            Identifier.fromNamespaceAndPath(MOD_ID, "playing_possum")
+    );
+
+    /**
      * 创建模组命名空间下的标识符
      *
      * @param path 路径
@@ -58,5 +69,10 @@ public class NscarabMoreEnchants implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             PressureCommand.register(dispatcher);
         });
+
+        // 注册诈尸附魔的网络包与服务器接收器
+        PlayingPossumPayloads.register();
+        ServerPlayNetworking.registerGlobalReceiver(PlayingPossumPayloads.REVIVE_REQUEST_TYPE,
+                (payload, context) -> PlayingPossumManager.tryRevive(context.player()));
     }
 }

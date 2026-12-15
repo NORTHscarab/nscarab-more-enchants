@@ -4,12 +4,15 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BlockPlayerDestroyMixin",
+    "LivingEntityLootAccessor",
     "LivingEntityHurtMixin",
     "LivingEntityMixin",
     "MobEntitySetTargetMixin",
     "MobEntityTickMixin",
     "PlayerEntityTickMixin",
+    "PlayerListMixin",
     "PlayerMixin",
+    "ServerGamePacketListenerAccessor",
     "ServerTickMixin"
   ],
   "injectors": {

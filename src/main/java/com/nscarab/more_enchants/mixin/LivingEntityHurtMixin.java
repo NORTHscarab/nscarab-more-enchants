@@ -1,10 +1,12 @@
 package com.nscarab.more_enchants.mixin;
 
 import com.nscarab.more_enchants.NscarabMoreEnchants;
+import com.nscarab.more_enchants.playing_possum.PlayingPossumManager;
 import com.nscarab.more_enchants.pressure.handler.PressureEffectTracker;
 import com.nscarab.more_enchants.sleepy.handler.SleepyManager;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
@@ -17,6 +19,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
@@ -97,6 +100,30 @@ public class LivingEntityHurtMixin {
     private void onHurtServerSleepy(ServerLevel level, DamageSource damageSource, float damage, CallbackInfoReturnable<Boolean> cir) {
         if (damage > 0 && Boolean.TRUE.equals(cir.getReturnValue()) && (Object) this instanceof Player player) {
             SleepyManager.onPlayerHurt(player, level);
+        }
+    }
+
+    /**
+     * 穿戴诈尸头盔的玩家死亡时暂缓掉落，
+     * 等待死亡界面上的选择；如果玩家没有选择诈尸，会在重生或退出时补做掉落
+     */
+    @Inject(method = "dropAllDeathLoot", at = @At("HEAD"), cancellable = true)
+    private void onDropAllDeathLoot(ServerLevel level, DamageSource damageSource, CallbackInfo ci) {
+        if ((Object) this instanceof ServerPlayer player
+                && PlayingPossumManager.interceptDeathDrops(player, level, damageSource)) {
+            ci.cancel();
+        }
+    }
+
+    /**
+     * 可诈尸的死亡玩家保留实体直到做出选择，
+     * 避免玩家等待一段时间后实体被原版 tickDeath 移除而无法原地复活
+     */
+    @Inject(method = "tickDeath", at = @At("HEAD"), cancellable = true)
+    private void onTickDeath(CallbackInfo ci) {
+        if ((Object) this instanceof ServerPlayer player
+                && PlayingPossumManager.shouldKeepDeadEntity(player)) {
+            ci.cancel();
         }
     }
 }

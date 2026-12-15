@@ -197,6 +197,37 @@
 
 ---
 
+### 诈尸 (Playing Possum)
+
+#### 附魔特质
+
+- **最大等级**：1
+- **适用物品**：头盔（`#minecraft:enchantable/head_armor`）
+- **附魔槽位**：`head`
+- **获取**：可出现在附魔台、村民交易与随机战利品中
+- **生物限制**：没有放入 `#minecraft:non_treasure`，而是显式写入 `in_enchanting_table`、`tradeable`、`on_traded_equipment` 和 `on_random_loot`，因此正常刷怪装备不会带这个附魔；诈尸的触发逻辑本身也只对玩家生效
+
+#### 效果
+
+穿戴附有“诈尸”附魔的头盔时，玩家死亡后，死亡界面会在原有的【重生】/【旁观】和【返回标题界面】之外额外显示【诈尸】选项：
+
+- 选择【诈尸】：原地以 **1 点生命**复活，**物品与经验都不掉落**
+- 复活后，该头盔上的“诈尸”附魔会被移除，一件头盔只能触发一次
+- 选择【重生】或【返回标题界面】：原本的死亡掉落会照常结算（实现上被推迟到重生或退出时执行），不会因为这条附魔改变原版结果
+- 若 gamerule `keepInventory` 为 `true`，死亡本来就不会掉落物品，此附魔正常可用
+- “睡着了”会让头盔暂时失去全部附魔，此时死亡界面不会出现【诈尸】
+
+#### 技术实现
+
+- `DeathScreenMixin`：在死亡界面追加【诈尸】按钮，点击后发送 C2S 请求
+- `PlayingPossumPayloads`：C2S 诈尸请求与 S2C 复活成功通知
+- `LivingEntityHurtMixin`：在 `dropAllDeathLoot` 处暂缓符合条件玩家的死亡掉落，并阻止可诈尸玩家的服务端死亡实体被提前移除
+- `LocalPlayerMixin`（客户端）：阻止可诈尸玩家的客户端 `LocalPlayer` 被 `tickDeath` 移除，否则诈尸后客户端玩家实体已失效，血量和界面正常但无法移动
+- `PlayerListMixin`：在 `PlayerList.respawn`/`remove` 时补做暂缓的掉落，确保未选择【诈尸】时行为与原版一致；服务器关闭时也会在保存前补做掉落
+- `PlayingPossumManager`：校验请求，移除头盔上的诈尸附魔，将生命设为 1，并恢复死亡时暂停的区块加载、清掉重生用的 60 tick 客户端加载等待，避免诈尸后短暂无法移动
+
+---
+
 ## 技术架构
 
 ### 压力附魔 - Mixin 注入点

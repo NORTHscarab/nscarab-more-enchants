@@ -3,7 +3,9 @@
   "package": "com.nscarab.more_enchants.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "GuiMixin"
+    "DeathScreenMixin",
+    "GuiMixin",
+    "LocalPlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

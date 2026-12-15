@@ -1,6 +1,7 @@
 package com.nscarab.more_enchants.mixin;
 
 import com.nscarab.more_enchants.pressure.handler.PressureEffectTracker;
+import com.nscarab.more_enchants.playing_possum.PlayingPossumManager;
 import com.nscarab.more_enchants.sleepy.handler.SleepyManager;
 import net.minecraft.server.MinecraftServer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,5 +24,13 @@ public class ServerTickMixin {
     private void onTickChildren(CallbackInfo ci) {
         PressureEffectTracker.cleanup();
         SleepyManager.tick((MinecraftServer) (Object) this);
+    }
+
+    /**
+     * 服务器关闭前补做被诈尸暂缓的死亡掉落，避免物品随死亡状态一起被保存
+     */
+    @Inject(method = "stopServer", at = @At("HEAD"))
+    private void onStopServer(CallbackInfo ci) {
+        PlayingPossumManager.flushDeferredDrops((MinecraftServer) (Object) this);
     }
 }
