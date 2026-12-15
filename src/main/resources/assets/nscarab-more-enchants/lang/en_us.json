@@ -1,5 +1,10 @@
 {
   "enchantment.nscarab-more-enchants.pressure": "Pressure",
   "enchantment.nscarab-more-enchants.pressure.desc": "Mining coal may drop diamonds, attacks deal extra damage and cause targets to flee or slow down",
-  "enchantment.nscarab-more-enchants.refuse_to_die": "Refuse to Die"
+  "enchantment.nscarab-more-enchants.refuse_to_die": "Refuse to Die",
+  "enchantment.nscarab-more-enchants.sleepy": "Sleepy",
+  "enchantment.nscarab-more-enchants.sleepy.desc": "Armor falls asleep after a while without damage, losing all of its enchantment and armor effects until it is woken by two hits in quick succession",
+  "message.nscarab-more-enchants.sleepy.sleep": "z...z...z...",
+  "message.nscarab-more-enchants.sleepy.hit": "Huh...?",
+  "message.nscarab-more-enchants.sleepy.wake": "!"
 }

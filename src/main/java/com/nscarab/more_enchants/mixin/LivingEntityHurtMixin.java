@@ -2,6 +2,7 @@ package com.nscarab.more_enchants.mixin;
 
 import com.nscarab.more_enchants.NscarabMoreEnchants;
 import com.nscarab.more_enchants.pressure.handler.PressureEffectTracker;
+import com.nscarab.more_enchants.sleepy.handler.SleepyManager;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -86,5 +87,16 @@ public class LivingEntityHurtMixin {
     @Inject(method = "hurtServer", at = @At("RETURN"))
     private void onHurtServerReturn(ServerLevel level, DamageSource damageSource, float damage, CallbackInfoReturnable<Boolean> cir) {
         this.pressureExtraDamage = 0.0F;
+    }
+
+    /**
+     * 玩家成功受伤后处理睡着了附魔：
+     * 睡着的盔甲累计受击次数，未睡的盔甲重置无伤计时
+     */
+    @Inject(method = "hurtServer", at = @At("RETURN"))
+    private void onHurtServerSleepy(ServerLevel level, DamageSource damageSource, float damage, CallbackInfoReturnable<Boolean> cir) {
+        if (damage > 0 && Boolean.TRUE.equals(cir.getReturnValue()) && (Object) this instanceof Player player) {
+            SleepyManager.onPlayerHurt(player, level);
+        }
     }
 }

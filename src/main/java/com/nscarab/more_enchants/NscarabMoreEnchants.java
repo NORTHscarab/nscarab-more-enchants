@@ -33,6 +33,14 @@ public class NscarabMoreEnchants implements ModInitializer {
     );
 
     /**
+     * 睡着了附魔注册表键
+     */
+    public static final ResourceKey<Enchantment> SLEEPY_ENCHANTMENT_KEY = ResourceKey.create(
+            net.minecraft.core.registries.Registries.ENCHANTMENT,
+            Identifier.fromNamespaceAndPath(MOD_ID, "sleepy")
+    );
+
+    /**
      * 创建模组命名空间下的标识符
      *
      * @param path 路径

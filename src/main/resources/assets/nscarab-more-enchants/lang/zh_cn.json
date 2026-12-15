@@ -1,5 +1,10 @@
 {
   "enchantment.nscarab-more-enchants.pressure": "压力",
   "enchantment.nscarab-more-enchants.pressure.desc": "挖掘煤矿有概率掉落钻石，攻击时造成额外伤害并使目标远离或减速",
-  "enchantment.nscarab-more-enchants.refuse_to_die": "赖着不死"
+  "enchantment.nscarab-more-enchants.refuse_to_die": "赖着不死",
+  "enchantment.nscarab-more-enchants.sleepy": "睡着了",
+  "enchantment.nscarab-more-enchants.sleepy.desc": "一段时间未受伤后盔甲会睡着，失去这件盔甲的所有附魔与护甲效果；睡着期间短时间内连续受到两次伤害才会醒来",
+  "message.nscarab-more-enchants.sleepy.sleep": "z...z...z...",
+  "message.nscarab-more-enchants.sleepy.hit": "干嘛……",
+  "message.nscarab-more-enchants.sleepy.wake": "！"
 }

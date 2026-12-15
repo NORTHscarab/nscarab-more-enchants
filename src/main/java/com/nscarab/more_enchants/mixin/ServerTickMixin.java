@@ -1,6 +1,7 @@
 package com.nscarab.more_enchants.mixin;
 
 import com.nscarab.more_enchants.pressure.handler.PressureEffectTracker;
+import com.nscarab.more_enchants.sleepy.handler.SleepyManager;
 import net.minecraft.server.MinecraftServer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,5 +22,6 @@ public class ServerTickMixin {
     @Inject(method = "tickChildren", at = @At("HEAD"))
     private void onTickChildren(CallbackInfo ci) {
         PressureEffectTracker.cleanup();
+        SleepyManager.tick((MinecraftServer) (Object) this);
     }
 }
