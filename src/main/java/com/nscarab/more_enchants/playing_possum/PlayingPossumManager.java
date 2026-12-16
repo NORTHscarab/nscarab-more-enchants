@@ -143,11 +143,9 @@ public final class PlayingPossumManager {
         ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(enchantments);
         mutable.removeIf(enchantment -> enchantment.is(NscarabMoreEnchants.PLAYING_POSSUM_ENCHANTMENT_KEY));
         ItemEnchantments updated = mutable.toImmutable();
-        if (updated.isEmpty()) {
-            helmet.remove(DataComponents.ENCHANTMENTS);
-        } else {
-            helmet.set(DataComponents.ENCHANTMENTS, updated);
-        }
+        // 即使是空附魔，也必须保留 ENCHANTMENTS 组件。原版 EnchantmentHelper.updateEnchantments()
+        // 在组件缺失时会直接返回，导致这个物品无法再用 /enchant、附魔台等方式重新附魔。
+        helmet.set(DataComponents.ENCHANTMENTS, updated);
         player.inventoryMenu.broadcastChanges();
 
         DEFERRED_DROPS.remove(player.getUUID());
