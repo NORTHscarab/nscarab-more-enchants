@@ -5,7 +5,7 @@
   "enchantment.nscarab-more-enchants.sleepy": "睡着了",
   "enchantment.nscarab-more-enchants.sleepy.desc": "一段时间未受伤后盔甲会睡着，失去这件盔甲的所有附魔与护甲效果；睡着期间短时间内连续受到两次伤害才会醒来",
   "enchantment.nscarab-more-enchants.playing_possum": "诈尸",
-  "enchantment.nscarab-more-enchants.playing_possum.desc": "穿戴时死亡，死亡界面会多出【诈尸】选项；选择后原地以1点生命复活且不掉落物品，触发后该附魔失效",
+  "enchantment.nscarab-more-enchants.playing_possum.desc": "穿戴时死亡，死亡界面会多出【诈尸】选项；选择后原地以1点生命复活且不掉落物品，并获得3秒缓慢I，触发后该附魔失效",
   "message.nscarab-more-enchants.sleepy.sleep": "z...z...z...",
   "message.nscarab-more-enchants.sleepy.hit": "干嘛……",
   "message.nscarab-more-enchants.sleepy.wake": "！",

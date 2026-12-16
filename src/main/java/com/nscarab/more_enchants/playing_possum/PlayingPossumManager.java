@@ -10,6 +10,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -154,6 +156,8 @@ public final class PlayingPossumManager {
         player.deathTime = 0;
         player.hurtTime = 0;
         player.resetFallDistance();
+        // 诈尸后的短暂惩罚：只施加 3 秒缓慢 I，不施加失明
+        player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0, false, true, true));
 
         // 死亡时服务端会置 waitingForRespawn 并开启 60 tick 的客户端加载计时；
         // 诈尸不是真正的重生，玩家和区块都没换，直接标记客户端已加载，
