@@ -52,6 +52,14 @@ public class NscarabMoreEnchants implements ModInitializer {
     );
 
     /**
+     * 甩锅附魔注册表键
+     */
+    public static final ResourceKey<Enchantment> SCAPEGOAT_ENCHANTMENT_KEY = ResourceKey.create(
+            net.minecraft.core.registries.Registries.ENCHANTMENT,
+            Identifier.fromNamespaceAndPath(MOD_ID, "scapegoat")
+    );
+
+    /**
      * 创建模组命名空间下的标识符
      *
      * @param path 路径

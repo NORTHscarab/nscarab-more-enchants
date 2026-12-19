@@ -7,11 +7,13 @@
     "LivingEntityLootAccessor",
     "LivingEntityHurtMixin",
     "LivingEntityMixin",
+    "LivingEntityScapegoatMixin",
     "MobEntitySetTargetMixin",
     "MobEntityTickMixin",
     "PlayerEntityTickMixin",
     "PlayerListMixin",
     "PlayerMixin",
+    "PlayerScapegoatMixin",
     "ServerGamePacketListenerAccessor",
     "ServerTickMixin"
   ],
