@@ -23,12 +23,9 @@ import java.util.List;
 
 /**
  * 甩锅附魔核心逻辑
- * 把穿戴者即将受到的一部分伤害转给 8 格内符合优先级的另一个生物
+ * 把穿戴者即将受到的一部分伤害转给当前等级生效范围内符合优先级的另一个生物
  */
 public final class ScapegoatManager {
-    public static final double TRANSFER_RADIUS = 8.0D;
-    private static final double TRANSFER_RADIUS_SQR = TRANSFER_RADIUS * TRANSFER_RADIUS;
-
     /**
      * 转嫁伤害的递归深度。转嫁伤害期间再次进入 actuallyHurt 时，
      * 会让“甩锅”直接跳过，避免两个穿戴者互相甩锅形成无限递归
@@ -39,7 +36,7 @@ public final class ScapegoatManager {
     }
 
     /**
-     * 在穿戴者结算伤害前拆分一部分伤害，转给附近最近的生物
+     * 在穿戴者结算伤害前拆分一部分伤害，转给当前等级生效范围内符合优先级的目标
      *
      * @param level        服务器世界
      * @param wearer       胸甲穿戴者
@@ -54,7 +51,8 @@ public final class ScapegoatManager {
             return damage;
         }
 
-        float transferRate = getTransferRate(getEnchantmentLevel(level, wearer));
+        int enchantLevel = getEnchantmentLevel(level, wearer);
+        float transferRate = getTransferRate(enchantLevel);
         if (transferRate <= 0.0F) {
             return damage;
         }
@@ -64,7 +62,7 @@ public final class ScapegoatManager {
             return damage;
         }
 
-        for (LivingEntity candidate : findCandidates(level, wearer)) {
+        for (LivingEntity candidate : findCandidates(level, wearer, getTransferRadius(enchantLevel))) {
             int previousDepth = TRANSFER_DEPTH.get();
             TRANSFER_DEPTH.set(previousDepth + 1);
             boolean accepted;
@@ -94,6 +92,17 @@ public final class ScapegoatManager {
         };
     }
 
+    private static double getTransferRadius(int enchantLevel) {
+        if (enchantLevel <= 0) {
+            return 0.0D;
+        }
+        return switch (Math.min(enchantLevel, 3)) {
+            case 1 -> 9.0D;
+            case 2 -> 12.0D;
+            default -> 18.0D;
+        };
+    }
+
     private static int getEnchantmentLevel(ServerLevel level, LivingEntity wearer) {
         ItemStack chestplate = wearer.getItemBySlot(EquipmentSlot.CHEST);
         if (chestplate.isEmpty()) {
@@ -112,8 +121,9 @@ public final class ScapegoatManager {
      * 优先级：敌对生物 > 友好生物与中立生物 > 其他玩家；同一优先级内按距离从近到远。
      * 部分原版敌方类同时实现 NeutralMob（如末影人），这类生物归入中立档
      */
-    private static List<LivingEntity> findCandidates(ServerLevel level, LivingEntity wearer) {
-        AABB area = wearer.getBoundingBox().inflate(TRANSFER_RADIUS);
+    private static List<LivingEntity> findCandidates(ServerLevel level, LivingEntity wearer, double radius) {
+        double radiusSqr = radius * radius;
+        AABB area = wearer.getBoundingBox().inflate(radius);
         List<LivingEntity> candidates = new ArrayList<>(level.getEntitiesOfClass(
                 LivingEntity.class,
                 area,
@@ -122,7 +132,7 @@ public final class ScapegoatManager {
                         && !candidate.isSpectator()
                         && !candidate.isInvulnerable()
                         && !(candidate instanceof ArmorStand)
-                        && candidate.distanceToSqr(wearer) <= TRANSFER_RADIUS_SQR
+                        && candidate.distanceToSqr(wearer) <= radiusSqr
         ));
         candidates.sort(Comparator.comparing(ScapegoatManager::getTargetPriority)
                 .thenComparingDouble(candidate -> candidate.distanceToSqr(wearer)));

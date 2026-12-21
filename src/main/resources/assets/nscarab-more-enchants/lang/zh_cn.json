@@ -7,7 +7,7 @@
   "enchantment.nscarab-more-enchants.playing_possum": "诈尸",
   "enchantment.nscarab-more-enchants.playing_possum.desc": "穿戴时死亡，死亡界面会多出【诈尸】选项；选择后原地以1点生命复活且不掉落物品，并获得3秒缓慢I，触发后该附魔失效（可重新附魔）",
   "enchantment.nscarab-more-enchants.scapegoat": "甩锅",
-  "enchantment.nscarab-more-enchants.scapegoat.desc": "穿戴时，受到伤害会把20%/30%/50%（对应I/II/III级）的伤害转给8格内最近的另一个生物；被转嫁伤害不会再次触发甩锅",
+  "enchantment.nscarab-more-enchants.scapegoat.desc": "穿戴时，受到伤害会把20%/30%/50%（对应I/II/III级）的伤害转给9/12/18格内符合优先级的另一个目标；被转嫁伤害不会再次触发甩锅",
   "message.nscarab-more-enchants.sleepy.sleep": "z...z...z...",
   "message.nscarab-more-enchants.sleepy.hit": "干嘛……",
   "message.nscarab-more-enchants.sleepy.wake": "！",

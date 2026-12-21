@@ -7,7 +7,7 @@
   "enchantment.nscarab-more-enchants.playing_possum": "Playing Possum",
   "enchantment.nscarab-more-enchants.playing_possum.desc": "While wearing a helmet with this enchantment, the death screen offers a Reanimate option that revives you in place with 1 health, without dropping items, and with Slowness I for 3 seconds; the enchantment is consumed but can be re-applied",
   "enchantment.nscarab-more-enchants.scapegoat": "Scapegoat",
-  "enchantment.nscarab-more-enchants.scapegoat.desc": "When taking damage, redirects 20%/30%/50% (at levels I/II/III) to the nearest other creature within 8 blocks; redirected damage cannot trigger Scapegoat again",
+  "enchantment.nscarab-more-enchants.scapegoat.desc": "When taking damage, redirects 20%/30%/50% of it (at levels I/II/III) to the highest-priority target within 9/12/18 blocks; redirected damage cannot trigger Scapegoat again",
   "message.nscarab-more-enchants.sleepy.sleep": "z...z...z...",
   "message.nscarab-more-enchants.sleepy.hit": "Huh...?",
   "message.nscarab-more-enchants.sleepy.wake": "!",
