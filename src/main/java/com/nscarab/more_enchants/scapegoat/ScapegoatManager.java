@@ -8,7 +8,10 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -20,7 +23,7 @@ import java.util.List;
 
 /**
  * 甩锅附魔核心逻辑
- * 把穿戴者即将受到的一部分伤害转给 8 格内最近的另一个生物
+ * 把穿戴者即将受到的一部分伤害转给 8 格内符合优先级的另一个生物
  */
 public final class ScapegoatManager {
     public static final double TRANSFER_RADIUS = 8.0D;
@@ -104,6 +107,11 @@ public final class ScapegoatManager {
         return holder == null ? 0 : EnchantmentHelper.getItemEnchantmentLevel(holder, chestplate);
     }
 
+    /**
+     * 选取可接受转嫁的目标。
+     * 优先级：敌对生物 > 友好生物与中立生物 > 其他玩家；同一优先级内按距离从近到远。
+     * 部分原版敌方类同时实现 NeutralMob（如末影人），这类生物归入中立档
+     */
     private static List<LivingEntity> findCandidates(ServerLevel level, LivingEntity wearer) {
         AABB area = wearer.getBoundingBox().inflate(TRANSFER_RADIUS);
         List<LivingEntity> candidates = new ArrayList<>(level.getEntitiesOfClass(
@@ -116,7 +124,27 @@ public final class ScapegoatManager {
                         && !(candidate instanceof ArmorStand)
                         && candidate.distanceToSqr(wearer) <= TRANSFER_RADIUS_SQR
         ));
-        candidates.sort(Comparator.comparingDouble(candidate -> candidate.distanceToSqr(wearer)));
+        candidates.sort(Comparator.comparing(ScapegoatManager::getTargetPriority)
+                .thenComparingDouble(candidate -> candidate.distanceToSqr(wearer)));
         return candidates;
+    }
+
+    private static TargetPriority getTargetPriority(LivingEntity candidate) {
+        if (candidate instanceof Player) {
+            return TargetPriority.PLAYER;
+        }
+        if (candidate instanceof Enemy && !(candidate instanceof NeutralMob)) {
+            return TargetPriority.HOSTILE;
+        }
+        return TargetPriority.FRIENDLY_OR_NEUTRAL;
+    }
+
+    /**
+     * 目标优先级，按 enum 声明顺序从高到低排列
+     */
+    private enum TargetPriority {
+        HOSTILE,
+        FRIENDLY_OR_NEUTRAL,
+        PLAYER
     }
 }
