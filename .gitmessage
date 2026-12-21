@@ -1,0 +1,18 @@
+# <type>(<scope>): <中文摘要>
+#
+# 常用 type:
+#   feat     新功能
+#   fix      修复缺陷
+#   docs     文档
+#   refactor 重构
+#   test     测试
+#   build    构建/依赖
+#   ci       CI 配置
+#   chore    杂项维护
+#   revert   回退
+#
+# 常用 scope（可选）:
+#   pressure | sleepy | playing-possum | scapegoat | enchants | build | docs
+#
+# 摘要使用中文，句末不加句号，建议不超过 50 个字符。
+# 空一行后填写正文（可选），说明改了什么、为什么改。

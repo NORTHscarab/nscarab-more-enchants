@@ -362,6 +362,17 @@
 ./gradlew runClient
 ```
 
+### Git 提交规范
+
+- 提交信息使用 Conventional Commits 格式，例如 `feat(scapegoat): 按等级调整生效范围`
+- 仓库提供 `.gitmessage` 提交模板，可执行以下命令启用：
+
+```bash
+git config commit.template .gitmessage
+```
+
+详细类型、scope 与分支规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
 ---
 
 ## License
