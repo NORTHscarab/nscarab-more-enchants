@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "nscarab-more-enchants:mutual_destruction",
     "nscarab-more-enchants:playing_possum"
   ]
 }

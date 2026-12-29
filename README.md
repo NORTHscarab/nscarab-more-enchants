@@ -269,6 +269,47 @@
 
 ---
 
+### 天地同寿 (Mutual Destruction)
+
+#### 附魔特质
+
+- **最大等级**：3
+- **适用物品**：头盔（`#minecraft:enchantable/head_armor`）
+- **附魔槽位**：`head`
+- **获取**：宝藏附魔，只加入 `treasure`、`on_random_loot`、`on_traded_equipment` 和 `tradeable`；没有加入 `non_treasure`、`in_enchanting_table`、`on_mob_spawn_equipment`，因此只通过随机战利品与村民交易获得，不会出现在附魔台或自然生成生物的装备上
+- **互斥**：与【诈尸】（`playing_possum`）互斥，互斥集合为 `nscarab-more-enchants:exclusive_set/mutual_destruction`
+- **触发条件**：穿戴者死亡时，头盔上的天地同寿附魔仍然有效，且致死伤害的 `getEntity()` 是另一个 `LivingEntity`。自己对自己造成的伤害不触发
+- **距离与冷却**：不检查穿戴者与攻击者的距离，也没有冷却；每次符合条件的死亡都会触发
+- **睡着了联动**：睡着时 `SleepyManager` 会暂存并移除盔甲上的附魔组件，因此睡着头盔上的天地同寿不会触发
+
+#### 效果
+
+触发后在攻击者周围召唤一只立即点燃的苦力怕：
+
+| 等级 | 苦力怕 | 引信 | 爆炸威力 | 位置距离权重 |
+|------|--------|------|----------|----------------|
+| I | 普通苦力怕 | 15 tick（0.75 秒） | 2.0 | 每个候选位置等权（均匀分布） |
+| II | 普通苦力怕 | 8 tick（0.4 秒） | 3.0 | `1 / (d + 0.5)` |
+| III | 闪电苦力怕 | 5 tick（0.25 秒） | 4.0 | `1 / (d + 0.5)^2` |
+
+- `d` 为候选位置与攻击者的距离，等级越高越偏向贴脸生成
+- 召唤位置限攻击者周围 3 格以内（按三维欧氏距离），优先选择脚下有支撑、整个苦力怕碰撞箱都不与实心方块重叠的可站立位置；找不到时依次退回“不卡墙”的位置、攻击者当前位置，尽量降低窒息或卡墙的可能
+- 爆炸沿用原版 `ServerLevel.explode` 的伤害与护甲减免计算，不额外增强 Boss 的击飞或破盾
+- 爆炸使用带原穿戴者引用的自定义 `DamageSource`；死亡消息中 `%1$s` 为被炸死者，`%2$s` 为原穿戴者：`%1$s 被 %2$s 拉去垫背了`
+- 玩家沿用原版死亡界面的死亡消息广播；非玩家生物被该爆炸炸死时也会向全服广播同一条自定义消息
+- 该爆炸不会进入【甩锅】的转嫁流程，不会引发甩锅递归；也不会因为该爆炸再次触发新的天地同寿连锁
+
+#### 技术实现
+
+- `MutualDestructionManager`：读取头盔等级、判定死亡来源、按等级权重选择位置、配置召唤出的苦力怕并处理爆炸与死亡消息
+- `MutualDestructionDamageSource`：沿用原版爆炸伤害类型和苦力怕来源，额外记录原穿戴者并提供自定义死亡消息
+- `MutualDestructionLivingEntityMixin` / `MutualDestructionServerPlayerMixin`：分别监听 `LivingEntity.die` 与 `ServerPlayer.die`（`ServerPlayer` 重写了 `die` 且不调用父类实现）
+- `MutualDestructionCreeperMixin`：设置 `maxSwell`、`explosionRadius` 与闪电苦力怕状态，并把 `Creeper.explodeCreeper` 的爆炸调用重定向到带归属信息的自定义伤害来源
+- `MutualDestructionItemEntityMixin`：关闭“破坏掉落物”时拦截该爆炸对 `ItemEntity.hurtServer` 的伤害
+- `ScapegoatManager`：收到 `MutualDestructionDamageSource` 时直接返回原伤害，阻止甩锅转嫁
+
+---
+
 ## 技术架构
 
 ### 压力附魔 - Mixin 注入点
@@ -342,6 +383,33 @@
 /pressure fleespeed          # 查看当前逃跑速度
 /pressure fleespeed 2.0      # 设置逃跑速度为2.0
 /pressure fleespeed default  # 重置为默认值1.1
+```
+
+### `/mutualdestruction`
+
+用于查看或调整“天地同寿”召唤的苦力怕的爆炸行为。两个开关互相独立，修改后立即生效，仅运行时生效，重启后恢复默认值。
+
+| 指令 | 说明 |
+|------|------|
+| `/mutualdestruction griefing` | 查看当前是否破坏方块 |
+| `/mutualdestruction griefing <true\|false>` | 设置是否破坏方块，默认开启（`true`） |
+| `/mutualdestruction griefing default` | 重置破坏方块开关为默认值（`true`） |
+| `/mutualdestruction destroyitems` | 查看当前是否破坏掉落物 |
+| `/mutualdestruction destroyitems <true\|false>` | 设置是否破坏掉落物，默认关闭（`false`） |
+| `/mutualdestruction destroyitems default` | 重置破坏掉落物开关为默认值（`false`） |
+
+- `griefing=true` 时使用 `Level.ExplosionInteraction.MOB`，仍受原版 `mobGriefing` 游戏规则和爆炸衰减规则影响；`false` 时使用 `Level.ExplosionInteraction.NONE`
+- `destroyitems=false` 时，该爆炸不会摧毁任何地上的 `ItemEntity`；`true` 时按原版爆炸规则处理
+- 开关只影响“天地同寿”召唤的苦力怕爆炸，不影响普通苦力怕、TNT 或其他爆炸
+
+**示例：**
+```
+/mutualdestruction griefing          # 查看破坏方块开关
+/mutualdestruction griefing false    # 关闭破坏方块
+/mutualdestruction griefing default  # 恢复默认值：开启
+/mutualdestruction destroyitems      # 查看破坏掉落物开关
+/mutualdestruction destroyitems true # 按原版规则允许爆炸损坏掉落物
+/mutualdestruction destroyitems default # 恢复默认值：关闭
 ```
 
 ---

@@ -1,5 +1,6 @@
 package com.nscarab.more_enchants;
 
+import com.nscarab.more_enchants.mutual_destruction.command.MutualDestructionCommand;
 import com.nscarab.more_enchants.pressure.command.PressureCommand;
 import com.nscarab.more_enchants.playing_possum.PlayingPossumManager;
 import com.nscarab.more_enchants.playing_possum.network.PlayingPossumPayloads;
@@ -14,7 +15,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Nscarab More Enchants 模组主入口
- * 注册压力附魔和赖着不死附魔
+ * 注册附魔相关指令、网络包与联动逻辑
  */
 public class NscarabMoreEnchants implements ModInitializer {
     /**
@@ -60,6 +61,14 @@ public class NscarabMoreEnchants implements ModInitializer {
     );
 
     /**
+     * 天地同寿附魔注册表键
+     */
+    public static final ResourceKey<Enchantment> MUTUAL_DESTRUCTION_ENCHANTMENT_KEY = ResourceKey.create(
+            net.minecraft.core.registries.Registries.ENCHANTMENT,
+            Identifier.fromNamespaceAndPath(MOD_ID, "mutual_destruction")
+    );
+
+    /**
      * 创建模组命名空间下的标识符
      *
      * @param path 路径
@@ -73,9 +82,10 @@ public class NscarabMoreEnchants implements ModInitializer {
     public void onInitialize() {
         LOGGER.info("Nscarab More Enchants loaded!");
 
-        // 注册压力附魔指令
+        // 注册压力与天地同寿的运行时配置指令
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             PressureCommand.register(dispatcher);
+            MutualDestructionCommand.register(dispatcher);
         });
 
         // 注册诈尸附魔的网络包与服务器接收器

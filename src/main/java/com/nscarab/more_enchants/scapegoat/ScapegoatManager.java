@@ -1,6 +1,7 @@
 package com.nscarab.more_enchants.scapegoat;
 
 import com.nscarab.more_enchants.NscarabMoreEnchants;
+import com.nscarab.more_enchants.mutual_destruction.MutualDestructionDamageSource;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -46,6 +47,10 @@ public final class ScapegoatManager {
      */
     public static float redirectDamage(ServerLevel level, LivingEntity wearer,
                                        DamageSource damageSource, float damage) {
+        // 天地同寿的爆炸有单独的归属与死亡消息，不再经过甩锅，避免被转嫁或引发连锁。
+        if (damageSource instanceof MutualDestructionDamageSource) {
+            return damage;
+        }
         if (damage <= 0.0F || TRANSFER_DEPTH.get() > 0
                 || damageSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             return damage;
