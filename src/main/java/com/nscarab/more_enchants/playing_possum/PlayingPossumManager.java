@@ -154,7 +154,7 @@ public final class PlayingPossumManager {
         player.deathTime = 0;
         player.hurtTime = 0;
         player.resetFallDistance();
-        // 诈尸后的短暂惩罚：只施加 3 秒缓慢 I，不施加失明
+        // 诈尸后的短暂惩罚：施加 3 秒缓慢 I
         player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0, false, true, true));
 
         // 死亡时服务端会置 waitingForRespawn 并开启 60 tick 的客户端加载计时；
