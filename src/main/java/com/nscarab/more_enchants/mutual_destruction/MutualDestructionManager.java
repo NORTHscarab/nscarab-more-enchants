@@ -2,6 +2,7 @@ package com.nscarab.more_enchants.mutual_destruction;
 
 import com.nscarab.more_enchants.NscarabMoreEnchants;
 import com.nscarab.more_enchants.mutual_destruction.config.MutualDestructionConfig;
+import com.nscarab.more_enchants.playing_possum.PlayingPossumEnchantment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -16,6 +17,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -62,6 +64,11 @@ public final class MutualDestructionManager {
         }
         // 天地同寿自己的爆炸不再触发新的天地同寿，避免多名穿戴者引发异常连锁。
         if (damageSource instanceof MutualDestructionDamageSource) {
+            return;
+        }
+        // 通过物品组件等方式绕过 exclusive_set 强制共存时，【诈尸】优先。
+        // 诈尸复活会消耗自身的附魔，之后再次死亡时天地同寿仍可正常生效。
+        if (victim instanceof Player player && PlayingPossumEnchantment.isEligible(player)) {
             return;
         }
 

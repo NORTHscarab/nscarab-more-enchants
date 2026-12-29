@@ -278,6 +278,7 @@
 - **附魔槽位**：`head`
 - **获取**：宝藏附魔，只加入 `treasure`、`on_random_loot`、`on_traded_equipment` 和 `tradeable`；没有加入 `non_treasure`、`in_enchanting_table`、`on_mob_spawn_equipment`，因此只通过随机战利品与村民交易获得，不会出现在附魔台或自然生成生物的装备上
 - **互斥**：与【诈尸】（`playing_possum`）互斥，互斥集合为 `nscarab-more-enchants:exclusive_set/mutual_destruction`
+- **非法共存兜底**：如果通过物品组件等非正常方式把两个附魔强行放在同一顶头盔上，死亡时优先进入【诈尸】流程，不会同时召唤苦力怕；诈尸复活会消耗自身附魔，之后的死亡再由天地同寿生效
 - **触发条件**：穿戴者死亡时，头盔上的天地同寿附魔仍然有效，且致死伤害的 `getEntity()` 是另一个 `LivingEntity`。自己对自己造成的伤害不触发
 - **距离与冷却**：不检查穿戴者与攻击者的距离，也没有冷却；每次符合条件的死亡都会触发
 - **睡着了联动**：睡着时 `SleepyManager` 会暂存并移除盔甲上的附魔组件，因此睡着头盔上的天地同寿不会触发
